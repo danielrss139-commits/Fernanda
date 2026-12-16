@@ -194,3 +194,35 @@ h1 em, h2 em { color: var(--green); font-weight: 500; }
 .package-emoji{font-size:17px;line-height:1.2}
 .hero-photo img{display:block;width:100%;height:auto;max-height:690px;object-fit:contain;object-position:center;background:#050a07}
 @media(max-width:760px){.sticker-row{gap:6px}.sticker{font-size:8px;padding:7px 9px}.package-callout{gap:8px;padding:13px}.package-callout strong{font-size:10px}.package-callout p{font-size:9px}}
+
+/* Refinamento visual: verde profundo + champagne */
+:root { --accent: #d8bd7b; --accent-soft: #f0dfae; }
+.sticker { border-color: rgba(216,189,123,.25); background: rgba(216,189,123,.07); color: #ead9ad; }
+.package-callout { border-color: rgba(216,189,123,.28); background: linear-gradient(115deg,rgba(116,91,39,.16),rgba(255,255,255,.025)); }
+.package-callout strong { color: var(--accent-soft); }
+.package-emoji { color: var(--accent); }
+.offer-tag { color: var(--accent-soft); border-color: rgba(216,189,123,.48); background: rgba(216,189,123,.07); }
+.offer-mark { color: var(--accent); }
+.price-line { color: var(--accent-soft); }
+.pix-brand { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 38px; border: 1px solid rgba(67,212,109,.36); border-radius: 11px; color: #58d889; background: rgba(25,132,75,.12); }
+.pix-brand svg { width: 27px; height: 27px; }
+.button-primary { position: relative; overflow: hidden; }
+.button-primary::after { content: ""; position: absolute; inset: -50% auto -50% -35%; width: 25%; transform: rotate(22deg); background: rgba(255,255,255,.28); filter: blur(7px); animation: button-shine 5s ease-in-out infinite; }
+.whatsapp-button { position: relative; overflow: hidden; }
+.whatsapp-button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg,transparent 25%,rgba(255,255,255,.13) 48%,transparent 70%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+.whatsapp-button:hover::after { transform: translateX(120%); }
+.hero-photo { animation: photo-enter .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-photo img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.hero-photo:hover img { transform: scale(1.018); }
+.glass { animation: glass-enter .8s .12s both; }
+.sticker { transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.sticker:hover { transform: translateY(-3px); border-color: rgba(216,189,123,.6); background: rgba(216,189,123,.13); }
+.copy-button { transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.copy-button:active { transform: scale(.96); }
+@keyframes button-shine { 0%,65%,100% { left:-35%; opacity:0; } 72% { opacity:1; } 88% { left:125%; opacity:0; } }
+@keyframes photo-enter { from { opacity:0; transform:translateY(22px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes glass-enter { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo, .glass, .button-primary::after { animation:none !important; }
+  .hero-photo img, .sticker, .copy-button { transition:none !important; }
+}
