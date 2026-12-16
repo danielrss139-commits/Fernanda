@@ -1,7 +1,21 @@
 const PIX_KEY = "65a6e326-bed9-41ec-9b1e-061dd2f419a6";
 const WHATSAPP_NUMBER = "5571999834282";
 const WHATSAPP_MESSAGE =
-  "Oi, Fernanda! Tudo bem? Acabei de fazer o Pix de R$ 24,90 para o acesso exclusivo. Estou enviando o comprovante em anexo. Assim que puder, confirme o recebimento e me envie as instruções de acesso. Obrigado(a)!";
+  "Oi, Fernanda! Tudo bem? Acabei de fazer o Pix de R$ 24,90 pelo pacote de fotos completas. Estou enviando o comprovante em anexo. Assim que confirmar o recebimento, pode me enviar as instruções de acesso? Obrigado(a)!";
+
+const heroImage = document.getElementById("heroImage");
+if (heroImage) {
+  let triedPublicPath = false;
+  heroImage.addEventListener("error", () => {
+    if (!triedPublicPath) {
+      triedPublicPath = true;
+      heroImage.src = "/public/images/fundo.webp?v=16dec";
+    } else {
+      heroImage.parentElement.classList.add("photo-unavailable");
+      heroImage.alt = "Foto indisponível no momento";
+    }
+  });
+}
 
 const copyButton = document.getElementById("copyPixButton");
 const copyStatus = document.getElementById("copyStatus");
