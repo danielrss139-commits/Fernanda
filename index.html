@@ -4,133 +4,176 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07110d">
-  <meta name="description" content="Conheça o espaço exclusivo de Fernanda Ferreira. Acesso único por R$ 24,90.">
-  <title>Fernanda Ferreira | Exclusive</title>
+  <meta name="description" content="Fernanda Ferreira Exclusive — pacote digital de fotos, com pagamento único de R$ 24,90.">
+  <title>Fernanda Ferreira — Exclusive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="wordmark" href="/" aria-label="Fernanda Ferreira, início">
-      <span class="wordmark-mark">F</span>
-      <span>FERNANDA <i>FERREIRA</i></span>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Fernanda Ferreira Exclusive — início">
+      <span class="brand__monogram">F</span>
+      <span class="brand__name">FERNANDA <span>EXCLUSIVE</span></span>
     </a>
-    <span class="top-note"><span class="live-dot"></span> CONTEÚDO EXCLUSIVO</span>
+    <div class="header-status"><span class="status-dot"></span> ESPAÇO EXCLUSIVO</div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span></span> UM CONVITE ESPECIAL</p>
-        <h1>Um pouco mais<br><em>de mim.</em></h1>
-        <p class="hero-description">✨ Seu pacote de fotos completas está aqui! Preparei um conteúdo especial com acesso exclusivo para você. ✨</p>
-        <div class="sticker-row" aria-label="Destaques do pacote">
-          <span class="sticker">📸 Fotos completas</span>
-          <span class="sticker">🔒 Acesso exclusivo</span>
-          <span class="sticker">💎 Pagamento único</span>
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero__content reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span> UM CONVITE ESPECIAL</p>
+        <h1 id="hero-title">Um pouco mais<br><em>de mim.</em></h1>
+        <p class="hero__description">Preparei um pacote especial de fotos completas, reunido em um espaço exclusivo para você.</p>
+
+        <div class="benefit-chips" aria-label="Benefícios do pacote">
+          <span class="benefit-chip"><span aria-hidden="true">📸</span> Fotos completas</span>
+          <span class="benefit-chip"><span aria-hidden="true">🔒</span> Acesso exclusivo</span>
+          <span class="benefit-chip"><span aria-hidden="true">✨</span> Oferta especial</span>
         </div>
-        <a class="button button-primary" href="#acesso">VER OFERTA <span aria-hidden="true">↓</span></a>
-        <div class="hero-meta">
-          <span>ACESSO DIGITAL</span><span class="meta-dot">•</span><span>PAGAMENTO ÚNICO</span>
-        </div>
+
+        <a class="button button--primary hero__cta" href="#acesso">
+          <span>CONHECER O PACOTE</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg>
+        </a>
+        <p class="hero__microcopy">Pagamento único · Sem cobrança recorrente</p>
       </div>
 
       <figure class="hero-photo reveal">
-        <img id="heroImage" src="/images/fundo.webp?v=16dec" alt="Foto de Fernanda em um cenário natural junto a uma cachoeira" width="1061" height="1536" fetchpriority="high">
-        <figcaption><span>FERNANDA FERREIRA</span><span>EXCLUSIVE</span></figcaption>
+        <div class="hero-photo__frame">
+          <img
+            id="heroImage"
+            src="/images/fundo.webp?v=redesign"
+            alt="Fernanda em um cenário natural junto a uma cachoeira"
+            width="1061"
+            height="1536"
+            fetchpriority="high"
+          >
+          <div class="hero-photo__veil" aria-hidden="true"></div>
+          <figcaption class="hero-photo__caption">
+            <span>FERNANDA FERREIRA</span>
+            <span>EXCLUSIVE</span>
+          </figcaption>
+        </div>
+        <span class="photo-accent" aria-hidden="true"></span>
       </figure>
     </section>
 
-    <section class="offer-section" id="acesso">
-      <div class="offer-glow" aria-hidden="true"></div>
-      <div class="offer-card glass reveal">
-        <div class="offer-top">
-          <span class="offer-tag"><span aria-hidden="true">✦</span> OFERTA ESPECIAL</span>
-          <span class="offer-mark" aria-hidden="true">✳</span>
+    <section class="purchase-section" id="acesso" aria-labelledby="offer-title">
+      <div class="purchase-section__glow" aria-hidden="true"></div>
+      <div class="offer-card glass-panel reveal">
+        <div class="offer-card__topline">
+          <span class="offer-label"><span aria-hidden="true">✦</span> OFERTA ESPECIAL</span>
+          <span class="offer-card__edition">ACESSO DIGITAL</span>
         </div>
-        <p class="eyebrow">SEU ACESSO COMEÇA AQUI</p>
-        <h2>Uma única vez.<br><em>Sem mensalidade.</em></h2>
 
-        <div class="price-line" aria-label="24 reais e 90 centavos">
-          <span class="currency">R$</span><strong>24</strong><span class="cents">,90</span>
+        <div class="offer-card__intro">
+          <p class="eyebrow">SEU PACOTE EXCLUSIVO</p>
+          <h2 id="offer-title">Uma experiência<br><em>feita para você.</em></h2>
+          <p class="offer-card__description">Receba o pacote de fotos completas após a confirmação do pagamento.</p>
         </div>
-        <p class="price-note">Pagamento único • Sem renovação automática</p>
-        <div class="package-callout">
-          <span class="package-emoji">✨</span>
-          <div>
-            <strong>Um pacote especial de fotos completas</strong>
-            <p>Conteúdo exclusivo para você aproveitar com privacidade. Garanta seu acesso por apenas R$ 24,90.</p>
+
+        <div class="price-block">
+          <span class="price-block__caption">ACESSO ÚNICO</span>
+          <div class="price" aria-label="R$ 24,90">
+            <span class="price__currency">R$</span>
+            <strong>24</strong>
+            <span class="price__cents">,90</span>
           </div>
-          <span class="package-emoji">📸</span>
+          <p class="price-block__note">Sem mensalidade. Você paga uma única vez.</p>
         </div>
 
-        <div class="pix-panel">
-          <div class="pix-heading">
-            <span class="pix-brand" aria-hidden="true">
-              <svg viewBox="0 0 40 40" role="img" focusable="false">
+        <div class="package-highlight">
+          <div class="package-highlight__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><circle cx="9" cy="9" r="1.5"/><path d="m5 17 5-5 3 3 2-2 4 4"/></svg>
+          </div>
+          <div class="package-highlight__text">
+            <strong>Pacote de fotos completas</strong>
+            <span>Conteúdo digital enviado diretamente após a confirmação.</span>
+          </div>
+          <span class="package-highlight__spark" aria-hidden="true">✧</span>
+        </div>
+
+        <div class="payment-panel glass-panel glass-panel--nested">
+          <div class="payment-panel__heading">
+            <span class="pix-symbol" aria-hidden="true">
+              <svg viewBox="0 0 40 40">
                 <path d="M14.2 4.8 19.9 10.5 14.2 16.2 8.5 10.5 14.2 4.8Z M25.8 4.8 31.5 10.5 25.8 16.2 20.1 10.5 25.8 4.8Z M14.2 23.8 19.9 29.5 14.2 35.2 8.5 29.5 14.2 23.8Z M25.8 23.8 31.5 29.5 25.8 35.2 20.1 29.5 25.8 23.8Z" fill="currentColor"/>
                 <path d="m17 13.4 3-3 3 3-3 3-3-3Zm0 13.2 3-3 3 3-3 3-3-3Z" fill="currentColor" opacity=".55"/>
               </svg>
             </span>
-            <div><strong>Pagamento via Pix</strong><small>Rápido, simples e sem mensalidade</small></div>
+            <span class="payment-panel__title">
+              <strong>Pagamento via Pix</strong>
+              <small>Copie a chave e pague pelo aplicativo do seu banco.</small>
+            </span>
+            <span class="payment-panel__secure">PIX</span>
           </div>
-          <div class="pix-key-row">
+
+          <div class="pix-key">
             <code id="pixKey">65a6e326-bed9-41ec-9b1e-061dd2f419a6</code>
-            <button class="copy-button" id="copyPixButton" type="button" aria-label="Copiar chave Pix">COPIAR</button>
+            <button class="button button--copy" id="copyPixButton" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v8A1.5 1.5 0 0 0 4.5 14H7"/></svg>
+              <span id="copyButtonLabel">COPIAR CHAVE</span>
+            </button>
           </div>
-          <p class="pix-warning"><strong>Atenção:</strong> a chave está vinculada à conta de um terceiro. Confira o nome do titular exibido pelo seu banco antes de confirmar a transferência.</p>
           <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+
+          <p class="recipient-notice"><strong>Confira o destinatário:</strong> esta chave Pix está vinculada à conta de um terceiro. Antes de pagar, confira o nome do titular mostrado pelo seu banco.</p>
         </div>
 
-        <div class="notice">
-          <span class="notice-icon" aria-hidden="true">!</span>
-          <div>
-            <strong>Como concluir sua compra</strong>
-            <p>Faça o Pix de R$ 24,90. Depois, envie o comprovante pelo WhatsApp. O acesso será liberado após a conferência do recebimento.</p>
-          </div>
+        <div class="checkout-note">
+          <span class="checkout-note__mark" aria-hidden="true">!</span>
+          <p><strong>Depois do Pix, envie o comprovante.</strong> A mensagem para Fernanda já estará preparada no WhatsApp. O acesso é enviado após a confirmação do recebimento.</p>
         </div>
 
-        <a class="button whatsapp-button" id="whatsappButton" href="https://wa.me/5571999834282" target="_blank" rel="noopener noreferrer">
-          <span class="whatsapp-symbol" aria-hidden="true">◉</span>
-          <span class="whatsapp-copy"><strong>QUERO MEU PACOTE EXCLUSIVO</strong><small>(71) 99983-4282</small></span>
-          <span class="whatsapp-arrow" aria-hidden="true">↗</span>
+        <a class="button button--whatsapp" id="whatsappButton" href="https://wa.me/5571999834282" target="_blank" rel="noopener noreferrer">
+          <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z"/>
+            <path d="M9 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1-.1-2.3-.7-3.7-2-1.5-1.3-2.4-2.9-2.7-3.9-.3-.9 0-1.5.4-1.8Z"/>
+          </svg>
+          <span class="button--whatsapp__text">
+            <strong>ENVIAR COMPROVANTE</strong>
+            <small>(71) 99983-4282 · WhatsApp</small>
+          </span>
+          <svg class="button--whatsapp__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg>
         </a>
-        <p class="secure-note">A mensagem já estará escrita. Basta anexar o comprovante e enviar.</p>
+        <p class="offer-card__footnote">Atendimento direto · Liberação após conferência do pagamento</p>
       </div>
-      <div class="offer-bottom"><span>FERNANDA FERREIRA</span><span>ACESSO DIGITAL • R$ 24,90</span></div>
     </section>
 
-    <section class="steps-section section-wrap">
+    <section class="steps-section page-width">
       <div class="section-heading reveal">
-        <p class="eyebrow centered">SIMPLES E TRANSPARENTE</p>
+        <p class="eyebrow eyebrow--center">FÁCIL E TRANSPARENTE</p>
         <h2>Como funciona?</h2>
       </div>
-      <div class="steps">
-        <article class="step reveal">
-          <span class="step-number">01</span>
-          <div><h3>Faça o Pix</h3><p>Copie a chave e pague exatamente R$ 24,90.</p></div>
+      <div class="steps-grid">
+        <article class="step-card reveal">
+          <span class="step-card__number">01</span>
+          <div><h3>Faça o Pix</h3><p>Copie a chave e pague o valor de R$ 24,90.</p></div>
         </article>
-        <article class="step reveal">
-          <span class="step-number">02</span>
-          <div><h3>Envie o comprovante</h3><p>Abra o WhatsApp pelo botão e anexe o comprovante da transferência.</p></div>
+        <article class="step-card reveal">
+          <span class="step-card__number">02</span>
+          <div><h3>Envie o comprovante</h3><p>Abra o WhatsApp, anexe o comprovante e envie a mensagem.</p></div>
         </article>
-        <article class="step reveal">
-          <span class="step-number">03</span>
-          <div><h3>Receba a confirmação</h3><p>Após verificar o recebimento, Fernanda enviará as instruções de acesso.</p></div>
+        <article class="step-card reveal">
+          <span class="step-card__number">03</span>
+          <div><h3>Receba seu acesso</h3><p>Após a confirmação do recebimento, Fernanda enviará o pacote.</p></div>
         </article>
       </div>
-      <p class="age-note">Conteúdo destinado exclusivamente a maiores de 18 anos. Acesso pessoal e intransferível.</p>
+      <p class="age-disclaimer">Conteúdo destinado exclusivamente a maiores de 18 anos. Acesso pessoal e intransferível.</p>
     </section>
   </main>
 
-  <footer class="footer">
-    <a class="wordmark" href="/"><span class="wordmark-mark">F</span><span>FERNANDA <i>FERREIRA</i></span></a>
-    <p>© <span id="year"></span> Fernanda Ferreira. Todos os direitos reservados.</p>
+  <footer class="site-footer">
+    <a class="brand brand--footer" href="/">
+      <span class="brand__monogram">F</span>
+      <span class="brand__name">FERNANDA <span>EXCLUSIVE</span></span>
+    </a>
+    <span>© <span id="year"></span> Fernanda Ferreira</span>
   </footer>
 
   <script src="/script.js" defer></script>
