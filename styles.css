@@ -185,3 +185,12 @@ h1 em, h2 em { color: var(--green); font-weight: 500; }
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+.sticker-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.sticker{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid rgba(159,224,176,.28);border-radius:999px;background:rgba(159,224,176,.075);color:#d8f2df;font-size:9px;font-weight:600;letter-spacing:.15px}
+.package-callout{display:flex;align-items:flex-start;gap:10px;margin:18px 0 22px;padding:15px 14px;border:1px solid rgba(67,212,109,.3);border-radius:5px;background:linear-gradient(115deg,rgba(22,120,61,.18),rgba(255,255,255,.035))}
+.package-callout>div{flex:1;min-width:0}
+.package-callout strong{display:block;color:#c7f3d1;font-size:11px;line-height:1.45}
+.package-callout p{margin:5px 0 0;color:#b7c9bc;font-size:10px;line-height:1.7}
+.package-emoji{font-size:17px;line-height:1.2}
+.hero-photo img{display:block;width:100%;height:auto;max-height:690px;object-fit:contain;object-position:center;background:#050a07}
+@media(max-width:760px){.sticker-row{gap:6px}.sticker{font-size:8px;padding:7px 9px}.package-callout{gap:8px;padding:13px}.package-callout strong{font-size:10px}.package-callout p{font-size:9px}}
