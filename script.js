@@ -1,38 +1,17 @@
-/* CONFIGURE AQUI: substitua os valores pelos links reais antes de publicar. */
+/* Configure o WhatsApp antes de publicar. */
 const SITE_CONFIG = {
-  paymentUrl: "COLE_AQUI_O_LINK_DE_PAGAMENTO",
   whatsappNumber: "55DDDNUMERO",
-  whatsappMessage: "Oi, Fernanda! Já realizei o pagamento do acesso exclusivo de R$ 24,90. Vou enviar o comprovante para conferência."
+  whatsappMessage: "Oi, Fernanda! Fiz o Pix de R$ 24,90 e vou enviar o comprovante para conferência."
 };
-
-const payButton = document.getElementById("payButton");
-const whatsappButton = document.getElementById("whatsappButton");
-
-if (SITE_CONFIG.paymentUrl.startsWith("https://") || SITE_CONFIG.paymentUrl.startsWith("http://")) {
-  payButton.href = SITE_CONFIG.paymentUrl;
-} else {
-  payButton.addEventListener("click", (event) => {
-    event.preventDefault();
-    alert("O link de pagamento ainda será configurado. Entre em contato pelo WhatsApp.");
-  });
-}
-
-const number = SITE_CONFIG.whatsappNumber.replace(/\D/g, "");
-const message = encodeURIComponent(SITE_CONFIG.whatsappMessage);
-if (number.length >= 12) {
-  whatsappButton.href = `https://wa.me/${number}?text=${message}`;
-} else {
-  whatsappButton.href = `https://wa.me/?text=${message}`;
-}
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+const whatsappButton=document.getElementById("whatsappButton");
+const number=SITE_CONFIG.whatsappNumber.replace(/\D/g,"");
+const message=encodeURIComponent(SITE_CONFIG.whatsappMessage);
+whatsappButton.href=number.length>=12?`https://wa.me/${number}?text=${message}`:`https://wa.me/?text=${message}`;
+document.getElementById("copyPixButton").addEventListener("click",async()=>{
+ const key=document.getElementById("pixKey").textContent.trim();
+ try{await navigator.clipboard.writeText(key);document.getElementById("copyPixButton").innerHTML="CHAVE COPIADA ✓";}
+ catch(e){const field=document.createElement("textarea");field.value=key;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();document.getElementById("copyPixButton").innerHTML="CHAVE COPIADA ✓";}
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
