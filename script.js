@@ -1,13 +1,54 @@
-const PIX_KEY="65a6e326-bed9-41ec-9b1e-061dd2f419a6";
-const WA_URL="https://wa.me/5571999834282?text="+encodeURIComponent("Oi, Fernanda! Tudo bem? Acabei de fazer o Pix de R$ 24,90 para o acesso exclusivo. Estou enviando o comprovante em anexo. Assim que puder, confirme o recebimento e me envie as instruções de acesso. Obrigado(a)!");
-const wa=document.getElementById("whatsappButton");
-wa.href=WA_URL;
-document.getElementById("copyPixButton").addEventListener("click",async()=>{
- const btn=document.getElementById("copyPixButton");
- try{await navigator.clipboard.writeText(PIX_KEY);}
- catch(e){const el=document.createElement("textarea");el.value=PIX_KEY;document.body.appendChild(el);el.select();document.execCommand("copy");el.remove();}
- btn.innerHTML="CHAVE PIX COPIADA ✓";
- btn.classList.add("copied");
-});
-document.getElementById("year").textContent=new Date().getFullYear();
-if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));}else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));}
+const PIX_KEY = "65a6e326-bed9-41ec-9b1e-061dd2f419a6";
+const WHATSAPP_NUMBER = "5571999834282";
+const WHATSAPP_MESSAGE =
+  "Oi, Fernanda! Tudo bem? Acabei de fazer o Pix de R$ 24,90 para o acesso exclusivo. Estou enviando o comprovante em anexo. Assim que puder, confirme o recebimento e me envie as instruções de acesso. Obrigado(a)!";
+
+const copyButton = document.getElementById("copyPixButton");
+const copyStatus = document.getElementById("copyStatus");
+
+async function copyPixKey() {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(PIX_KEY);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = PIX_KEY;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("Não foi possível copiar automaticamente.");
+    }
+    copyButton.textContent = "COPIADA ✓";
+    copyButton.classList.add("copied");
+    copyStatus.textContent = "Chave Pix copiada. Agora abra o aplicativo do seu banco.";
+  } catch (error) {
+    copyStatus.textContent = "Não foi possível copiar. Selecione e copie a chave manualmente.";
+  }
+}
+
+copyButton.addEventListener("click", copyPixKey);
+
+const whatsappUrl =
+  "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+document.getElementById("whatsappButton").href = whatsappUrl;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const revealElements = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealElements.forEach((element) => observer.observe(element));
+} else {
+  revealElements.forEach((element) => element.classList.add("visible"));
+}
