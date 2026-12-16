@@ -1,26 +1,28 @@
 # Fernanda Ferreira — página de acesso exclusivo
 
-Site estático, responsivo e pronto para deploy na Vercel.
+Landing page estática, responsiva e preparada para deploy pela integração GitHub + Vercel.
 
-## Personalização obrigatória antes de publicar
+## Conteúdo e fluxo
 
-1. Coloque a foto de fundo enviada pela Fernanda em `public/images/fundo.jpg` (crie as pastas `public/images`).
-2. Abra `script.js` e substitua:
-   - `paymentUrl`: link real de pagamento.
-   - `whatsappNumber`: número com DDI e DDD, somente números (ex.: `5511999999999`).
-3. Confira preço, textos, direitos de uso das imagens e informações de contato.
+- Uma única fotografia principal em `public/images/fundo.webp`.
+- Layout adaptável a celulares e computadores.
+- Oferta de acesso digital por pagamento único de R$ 24,90.
+- Botão para copiar a chave Pix.
+- Botão do WhatsApp para o número configurado, com mensagem pronta para o cliente anexar o comprovante.
+- Aviso de que a chave Pix pertence a uma conta de terceiro e orientação para conferir o titular no aplicativo bancário.
+- O recebimento deve ser confirmado manualmente antes de liberar o acesso. O site não verifica pagamentos automaticamente.
 
-## Publicar na Vercel
+## Alterar dados
 
-Importe este repositório na Vercel. Como é um site estático, não precisa de build command nem de framework preset. A pasta raiz é a própria raiz do projeto.
+- Preço e textos: `index.html`.
+- Chave Pix e número/mensagem do WhatsApp: `script.js`.
+- Foto principal: substitua `public/images/fundo.webp` por outra imagem com o mesmo nome e formato.
+- Identidade visual e responsividade: `styles.css`.
 
-## Importante sobre pagamentos
+## Publicação
 
-O retorno à página ou o envio de um comprovante não confirma automaticamente que o pagamento foi recebido. A responsável deve conferir a transação na conta antes de liberar o conteúdo. Não use apenas uma captura de tela como confirmação.
+O projeto está integrado à Vercel e publica automaticamente quando há alterações na branch `main`. Não exige framework ou comando de build.
 
-## Estrutura
+## Cuidados antes de divulgar
 
-- `index.html`: conteúdo da página.
-- `styles.css`: identidade visual verde, glassmorphism, responsividade e animações.
-- `script.js`: links configuráveis de pagamento e WhatsApp.
-- `public/images/fundo.jpg`: foto de fundo e base das prévias desfocadas.
+Confirme que Fernanda e o titular da conta Pix autorizaram o uso dos dados e da imagem. A chave Pix está em nome de terceiro: mantenha o aviso visível e confira a titularidade exibida pelo banco. Conteúdo destinado apenas a maiores de 18 anos.
