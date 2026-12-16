@@ -1,0 +1,1 @@
+Coloque nesta pasta a foto enviada pela Fernanda com o nome fundo.jpg. O site usa /images/fundo.jpg como imagem de fundo e base visual das prévias. A foto original não está disponível no contexto desta operação, então este arquivo marca o local correto para adicioná-la.
