@@ -17,8 +17,7 @@ async function copyPixKey() {
       const field = document.createElement("textarea");
       field.value = PIX_KEY;
       field.setAttribute("readonly", "");
-      field.style.position = "fixed";
-      field.style.opacity = "0";
+      field.className = "clipboard-fallback";
       document.body.appendChild(field);
       field.select();
       const copied = document.execCommand("copy");
