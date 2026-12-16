@@ -1,28 +1,31 @@
-# Fernanda Ferreira — página de acesso exclusivo
+# Fernanda Ferreira — Exclusive
 
-Landing page estática, responsiva e preparada para deploy pela integração GitHub + Vercel.
+Landing page estática, responsiva e pronta para deploy pela integração GitHub + Vercel.
 
-## Conteúdo e fluxo
+## Estrutura
+- `index.html`: conteúdo, oferta, imagem, Pix e WhatsApp.
+- `styles.css`: design system, glassmorphism, responsividade e animações.
+- `script.js`: cópia da chave Pix, mensagem pronta do WhatsApp e animações de entrada.
+- `images/fundo.webp`: fotografia principal utilizada no site.
 
-- Uma única fotografia principal em `public/images/fundo.webp`.
-- Layout adaptável a celulares e computadores.
-- Oferta de acesso digital por pagamento único de R$ 24,90.
-- Botão para copiar a chave Pix.
-- Botão do WhatsApp para o número configurado, com mensagem pronta para o cliente anexar o comprovante.
-- Aviso de que a chave Pix pertence a uma conta de terceiro e orientação para conferir o titular no aplicativo bancário.
-- O recebimento deve ser confirmado manualmente antes de liberar o acesso. O site não verifica pagamentos automaticamente.
+## Dados comerciais atuais
+- Oferta: R$ 24,90, pagamento único.
+- Pix: chave aleatória já exibida na página.
+- WhatsApp: (71) 99983-4282, com mensagem pronta para envio do comprovante.
 
-## Alterar dados
+## Fluxo de compra
+1. Cliente copia a chave Pix.
+2. Cliente efetua o pagamento no próprio aplicativo bancário.
+3. Cliente abre o WhatsApp, anexa o comprovante e envia a mensagem.
+4. Fernanda confere o recebimento e envia o pacote.
 
-- Preço e textos: `index.html`.
-- Chave Pix e número/mensagem do WhatsApp: `script.js`.
-- Foto principal: substitua `public/images/fundo.webp` por outra imagem com o mesmo nome e formato.
-- Identidade visual e responsividade: `styles.css`.
+O site não confirma pagamentos automaticamente. Não libere o conteúdo apenas com base em uma imagem de comprovante; confira a transação na conta recebedora. A chave Pix está vinculada a uma conta de terceiro, portanto o aviso de titularidade deve permanecer visível.
+
+## Imagem
+A foto principal é servida em `/images/fundo.webp`. Preserve esse caminho ao substituir o arquivo. O site mantém a proporção original da imagem.
 
 ## Publicação
+Projeto estático conectado à Vercel. As mudanças na branch `main` geram novo deploy automático. Não requer framework ou comando de build.
 
-O projeto está integrado à Vercel e publica automaticamente quando há alterações na branch `main`. Não exige framework ou comando de build.
-
-## Cuidados antes de divulgar
-
-Confirme que Fernanda e o titular da conta Pix autorizaram o uso dos dados e da imagem. A chave Pix está em nome de terceiro: mantenha o aviso visível e confira a titularidade exibida pelo banco. Conteúdo destinado apenas a maiores de 18 anos.
+## Revisão visual
+O layout utiliza verde-esmeralda, fundo verde profundo e champagne, com componentes glass, chips horizontais, botões padronizados, microinterações e suporte a `prefers-reduced-motion`.
