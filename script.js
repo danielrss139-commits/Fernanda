@@ -3,21 +3,10 @@ const WHATSAPP_NUMBER = "5571999834282";
 const WHATSAPP_MESSAGE =
   "Oi, Fernanda! Tudo bem? Acabei de fazer o Pix de R$ 24,90 pelo pacote de fotos completas. Estou enviando o comprovante em anexo. Assim que confirmar o recebimento, pode me enviar as instruções de acesso? Obrigado(a)!";
 
-const heroImage = document.getElementById("heroImage");
-if (heroImage) {
-  let triedPublicPath = false;
-  heroImage.addEventListener("error", () => {
-    if (!triedPublicPath) {
-      triedPublicPath = true;
-      heroImage.src = "/public/images/fundo.webp?v=16dec";
-    } else {
-      heroImage.parentElement.classList.add("photo-unavailable");
-      heroImage.alt = "Foto indisponível no momento";
-    }
-  });
-}
+document.documentElement.classList.add("has-js");
 
 const copyButton = document.getElementById("copyPixButton");
+const copyButtonLabel = document.getElementById("copyButtonLabel");
 const copyStatus = document.getElementById("copyStatus");
 
 async function copyPixKey() {
@@ -34,35 +23,47 @@ async function copyPixKey() {
       field.select();
       const copied = document.execCommand("copy");
       field.remove();
-      if (!copied) throw new Error("Não foi possível copiar automaticamente.");
+      if (!copied) throw new Error("Falha ao copiar");
     }
-    copyButton.textContent = "COPIADA ✓";
-    copyButton.classList.add("copied");
+
+    copyButtonLabel.textContent = "CHAVE COPIADA";
+    copyButton.classList.add("is-copied");
     copyStatus.textContent = "Chave Pix copiada. Agora abra o aplicativo do seu banco.";
   } catch (error) {
-    copyStatus.textContent = "Não foi possível copiar. Selecione e copie a chave manualmente.";
+    copyStatus.textContent = "Não foi possível copiar automaticamente. Selecione a chave e copie manualmente.";
   }
 }
+if (copyButton) copyButton.addEventListener("click", copyPixKey);
 
-copyButton.addEventListener("click", copyPixKey);
+const whatsappButton = document.getElementById("whatsappButton");
+if (whatsappButton) {
+  const encodedMessage = encodeURIComponent(WHATSAPP_MESSAGE);
+  whatsappButton.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodedMessage;
+}
 
-const whatsappUrl =
-  "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
-document.getElementById("whatsappButton").href = whatsappUrl;
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const image = document.getElementById("heroImage");
+if (image) {
+  image.addEventListener("error", () => {
+    image.parentElement.classList.add("image-error");
+    image.alt = "Imagem principal indisponível no momento";
+  }, { once: true });
+}
 
 const revealElements = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window && !reducedMotion) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
+        entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.08 });
   revealElements.forEach((element) => observer.observe(element));
 } else {
-  revealElements.forEach((element) => element.classList.add("visible"));
+  revealElements.forEach((element) => element.classList.add("is-visible"));
 }
