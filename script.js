@@ -43,6 +43,16 @@ if (whatsappButton) {
 const yearElement = document.getElementById("year");
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
+
+const pixLogo = document.getElementById("pixLogo");
+if (pixLogo) {
+  pixLogo.addEventListener("error", () => {
+    const logoShell = pixLogo.closest(".pix-logo-shell");
+    if (logoShell) logoShell.classList.add("is-fallback");
+    pixLogo.remove();
+  }, { once: true });
+}
+
 const image = document.getElementById("heroImage");
 if (image) {
   image.addEventListener("error", () => {
